@@ -25,7 +25,7 @@ public class Main extends Activity {
     TextView tv(String s, int size, int color, boolean bold) { TextView t = new TextView(this); t.setText(s); t.setTextSize(size); t.setTextColor(color); if (bold) t.setTypeface(Typeface.DEFAULT_BOLD); return t; }
     LinearLayout.LayoutParams lp(int top) { LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(top); return p; }
     EditText num(int w) { EditText e = new EditText(this); e.setInputType(InputType.TYPE_CLASS_NUMBER); e.setSingleLine(true); e.setTextColor(TXT); e.setTextSize(18); e.setGravity(Gravity.CENTER); e.setBackground(bg(CARD, 12)); e.setPadding(dp(4), dp(10), dp(4), dp(10)); e.setLayoutDirection(View.LAYOUT_DIRECTION_LTR); return e; }
-    IslamicCalendar ic() { return new IslamicCalendar(IslamicCalendar.CalculationType.ISLAMIC_UMALQURA); }
+    IslamicCalendar ic() { IslamicCalendar c = new IslamicCalendar(); c.setCalculationType(IslamicCalendar.CalculationType.ISLAMIC_UMALQURA); return c; }
 
     String hs(IslamicCalendar c) { return c.get(Calendar.DAY_OF_MONTH) + " " + HM[c.get(Calendar.MONTH)] + " " + c.get(Calendar.YEAR) + " هـ"; }
     String gs(Calendar c) { return WD[c.get(Calendar.DAY_OF_WEEK) - 1] + " " + c.get(Calendar.DAY_OF_MONTH) + " " + GM[c.get(Calendar.MONTH)] + " " + c.get(Calendar.YEAR) + " م"; }
